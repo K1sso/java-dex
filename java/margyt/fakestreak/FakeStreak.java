@@ -390,7 +390,7 @@ public final class FakeStreak extends MargyPlugin {
         try {
             ColorFilter cf = iv.getColorFilter();
             if (!(cf instanceof PorterDuffColorFilter) || cf == appliedFilter.get(iv)) return;
-            int color = ((PorterDuffColorFilter) cf).getColor();
+           int color = (Integer) PorterDuffColorFilter.class.getMethod("getColor").invoke(cf);
             int days = parseDays(digits.getText());
             if (days <= 0 || Color.alpha(color) == 0) return;
             Integer old = learned.get(days);
